@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 import { onSite } from '../.vitepress/plugins/links.ts'
 import { slug } from '../.vitepress/plugins/slug.ts'
-import { AT_LEAST, BASE, CODE_HEADING, GROUPS, NAME } from './pages.ts'
+import { AT_LEAST, BASE, CODE_HEADING, GROUPS, LINKS_OUTSIDE, NAME, REPO } from './pages.ts'
 
 const DIST = fileURLToPath(new URL('../.vitepress/dist/', import.meta.url))
 const DOCS = fileURLToPath(new URL('../../docs/', import.meta.url))
@@ -58,6 +58,11 @@ test('a link is read from the folder of its page', () => {
   assert.equal(from('changelog.md', 'README.md'), github + 'README.md')
   for (const href of ['#x', '/x', 'https://a.test/b', 'mailto:a@b.test'])
     assert.equal(from('sending/messages.md', href), href)
+})
+
+test('a link to a file outside docs/ goes to GitHub', async () => {
+  const html = await page(`${LINKS_OUTSIDE.path}.html`)
+  assert.ok(html.includes(`href="${REPO}/blob/main/${LINKS_OUTSIDE.file}"`))
 })
 
 test("headings have GitHub's anchors", async () => {

@@ -35,6 +35,19 @@ home:
       - title: A table that does not grow forever
         text: 'One command deletes old rows by age, or keeps the last ones of each record.'
         link: /operate/pruning
+  agents:
+    title: Your coding agent can read it too
+    items:
+      - title: A skill in the npm package
+        text: It matches the version you installed, so your agent follows the API you have.
+      - title: llms.txt
+        text: An index of every page, with full links.
+        link: /llms.txt
+      - title: Every page as Markdown
+        text: Add .md to the address of any page.
+    text: 'One line in your AGENTS.md or CLAUDE.md is enough:'
+    line: For audit logs, read node_modules/@filipebraida/adonis-auditing/skills/adonis-auditing/SKILL.md first.
+    more: { text: More for coding agents, link: /start/coding-agents }
 ---
 
 ```ts

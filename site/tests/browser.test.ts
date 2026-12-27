@@ -321,3 +321,14 @@ test('with reduced motion the demo works and nothing moves', async () => {
   assert.equal(await rows(page).count(), 2)
   await done()
 })
+
+test('the home leads a coding agent to its page', async () => {
+  const { page, done } = await open('')
+  const section = page.locator('.home-agents')
+  assert.match((await section.textContent())!, /SKILL\.md/)
+  const index = await section.getByRole('link', { name: 'llms.txt' }).getAttribute('href')
+  assert.ok(index!.endsWith(`/${NAME}/llms.txt`))
+  await section.getByRole('link', { name: /coding agents/i }).click()
+  await page.waitForURL('**/start/coding-agents')
+  await done()
+})

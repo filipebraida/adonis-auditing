@@ -9,7 +9,11 @@
   "files": [
     "build",
     "!build/bin",
-    "!build/tests"
+    "!build/tests",
+    "/CHANGELOG.md",
+    "docs/changelog.md",
+    "docs/*/*.md",
+    "skills"
   ],
   "main": "build/index.js",
   "exports": {
@@ -52,6 +56,7 @@
     "build": "npm run compile",
     "version": "npm run build",
     "prepublishOnly": "npm run build",
+    "check:package": "node --import=@poppinss/ts-exec bin/check_package.ts",
     "record:demo": "node --import=@poppinss/ts-exec bin/record_demo.ts"
   },
   "keywords": [
@@ -73,7 +78,7 @@
   "bugs": {
     "url": "https://github.com/filipebraida/adonis-auditing/issues"
   },
-  "homepage": "https://github.com/filipebraida/adonis-auditing#readme",
+  "homepage": "https://filipe.braida.com.br/adonis-auditing/",
   "dependencies": {
     "@poppinss/utils": "^6.7.0"
   },
