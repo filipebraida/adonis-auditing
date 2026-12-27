@@ -39,6 +39,8 @@ export default defineConfig({
       notes: [
         'The npm package is @filipebraida/adonis-auditing, for AdonisJS 7 with Lucid 22.',
         'Start with Getting started: from the install to reading the history of a record.',
+        'Every option is in the page Configuration, under Reference.',
+        'From version 2.1.0 on, the npm package ships these pages and a skill: node_modules/@filipebraida/adonis-auditing/skills/adonis-auditing/SKILL.md',
       ].join('\n'),
     }),
   markdown: {
@@ -73,6 +75,7 @@ export default defineConfig({
       group('Start', [
         ['Getting started', '/start/getting-started'],
         ['How it works', '/start/how-it-works'],
+        ['For coding agents', '/start/coding-agents'],
       ]),
       group('Record', [
         ['Auditable models', '/record/models'],

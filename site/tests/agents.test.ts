@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 import { toMarkdown } from '../.vitepress/plugins/llms.ts'
 import { slug } from '../.vitepress/plugins/slug.ts'
-import { AT_LEAST, NAME, SITE, PAGE } from './pages.ts'
+import { AT_LEAST, NAME, PACKAGE, PAGE, SITE } from './pages.ts'
 
 const DIST = fileURLToPath(new URL('../.vitepress/dist/', import.meta.url))
 const DOCS = fileURLToPath(new URL('../../docs/', import.meta.url))
@@ -94,4 +94,16 @@ test('a page names its Markdown, for a reader that is not a person', async () =>
   const html = await read(`${PAGE}.html`)
   assert.ok(html.includes(`<link rel="alternate" type="text/markdown" href="${SITE}${PAGE}.md">`))
   assert.ok(!(await read('index.html')).includes('type="text/markdown"'))
+})
+
+test('every path to the skill has the scope of the package', async () => {
+  let count = 0
+  for (const name of [...pages, 'index.md', '../README.md'])
+    for (const [path] of (await readFile(DOCS + name, 'utf8')).matchAll(
+      /node_modules\/\S*SKILL\.md/g
+    )) {
+      count++
+      assert.equal(path, `node_modules/${PACKAGE}/skills/${NAME}/SKILL.md`, name)
+    }
+  assert.ok(count >= 3, `${count} paths`)
 })
