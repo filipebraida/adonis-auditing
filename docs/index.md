@@ -12,8 +12,7 @@ home:
   start: { text: Get started, link: /start/getting-started }
   command: node ace add @filipebraida/adonis-auditing
   code: { title: Your code, text: 'The controller saves as it did before.', runs: 7 }
-  demo:
-    { title: The audits table, text: 'Real rows, written by the package.', run: Run it }
+  demo: { title: The audits table, text: 'Real rows, written by the package.', run: Run it }
   features:
     title: What you get
     all: Getting started
