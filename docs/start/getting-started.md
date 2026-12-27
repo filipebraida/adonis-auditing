@@ -70,7 +70,7 @@ export default class Customer extends compose(BaseModel, Auditable) {
 `auditMask` keeps a value out of the table: the row says that the password changed, and
 shows `******` in its place.
 
-The primary key has to be a number in a property named `id`.
+The primary key has to be [a number in a property named `id`](../record/models.md#the-primary-key).
 
 ## Change a record
 
@@ -94,8 +94,8 @@ export default class CustomersController {
 Creating, updating and deleting a model each write a row in `audits`. An update keeps only
 the fields that changed.
 
-A query that changes rows without a model, such as `Customer.query().update()`, writes
-nothing.
+A query that changes rows without a model, such as `Customer.query().update()`,
+[writes nothing](../record/models.md#what-leaves-no-row).
 
 ## Read the history with `audits()`
 
@@ -117,5 +117,12 @@ After a change of email, that prints:
 updated User 7
 email: "lena@old.example" → "lena@new.example"
 ```
+
+## Where to go next
+
+- [Record your own events](../record/custom-events.md), such as an approval or an export.
+- [Choose the fields](../protect/fields-and-masks.md) that go in a row, and mask secrets.
+- [Show the history](../read/history.md) on a screen.
+- [Delete old rows](../operate/pruning.md), because the table only grows.
 
 What changed in each version is in the [changelog](../changelog.md).
