@@ -65,12 +65,39 @@ export default defineConfig({
     },
     nav: [
       { text: 'Docs', link: '/start/getting-started', activeMatch: '^/(?!reference/|changelog|$)' },
+      { text: 'Reference', link: '/reference/configuration', activeMatch: '^/reference/' },
       { text: 'Changelog', link: '/changelog' },
       { text: 'GitHub', link: `https://github.com/${REPO}`, noIcon: true },
     ],
     sidebar: [
-      group('Start', [['Getting started', '/start/getting-started']]),
-      group('Operate', [['Changelog', '/changelog']]),
+      group('Start', [
+        ['Getting started', '/start/getting-started'],
+        ['How it works', '/start/how-it-works'],
+      ]),
+      group('Record', [
+        ['Auditable models', '/record/models'],
+        ['Custom events', '/record/custom-events'],
+        ['Tags and comments', '/record/tags-and-comments'],
+        ['Skip a change', '/record/skipping'],
+      ]),
+      group('Protect', [['Fields and masks', '/protect/fields-and-masks']]),
+      group('Context', [
+        ['User and metadata', '/context/user-and-metadata'],
+        ['Tenant and request', '/context/tenant-and-request'],
+      ]),
+      group('Read', [
+        ['Read the history', '/read/history'],
+        ['React to a row', '/read/reacting'],
+      ]),
+      group('Operate', [
+        ['Delete old rows', '/operate/pruning'],
+        ['Troubleshooting', '/operate/troubleshooting'],
+        ['Changelog', '/changelog'],
+      ]),
+      group('Reference', [
+        ['Configuration', '/reference/configuration'],
+        ['The audits table', '/reference/table'],
+      ]),
     ],
   },
 })

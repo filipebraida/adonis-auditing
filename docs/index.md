@@ -19,22 +19,22 @@ home:
     items:
       - title: Only what changed
         text: An update keeps the fields that changed, with the value before and after.
-        link: /start/getting-started
+        link: /record/models
       - title: Secrets stay out
         text: 'Mask a field whole, or keep the last digits, and still see that it changed.'
-        link: /start/getting-started
+        link: /protect/fields-and-masks
       - title: Your own events
         text: 'Record that an order was approved or a file was exported, not only saves.'
-        link: /start/getting-started
+        link: /record/custom-events
       - title: The user and the request
         text: 'Each row knows who did it, from which address, and in which request and tenant.'
-        link: /start/getting-started
+        link: /context/user-and-metadata
       - title: A history to show
         text: 'Read the rows of a record with Lucid, and turn each one into a sentence.'
-        link: /start/getting-started
+        link: /read/history
       - title: A table that does not grow forever
         text: 'One command deletes old rows by age, or keeps the last ones of each record.'
-        link: /start/getting-started
+        link: /operate/pruning
 ---
 
 ```ts

@@ -134,3 +134,25 @@ test('each page opens with what it is, and has a description', async () => {
   }
   assert.deepEqual(wrong, [])
 })
+
+const docs = (name: string) => readFile(`${DOCS}${name}.md`, 'utf8')
+
+test('no example reads $dirty in auditIf, where it is empty', async () => {
+  for (const name of await readdir(DOCS, { recursive: true })) {
+    if (!name.endsWith('.md')) continue
+    for (const [code] of (await readFile(DOCS + name, 'utf8')).matchAll(/^```ts\n[\s\S]*?^```$/gm))
+      assert.ok(!(code.includes('auditIf') && code.includes('$dirty')), name)
+  }
+})
+
+test('the page on skipping says that $dirty is empty in auditIf', async () => {
+  assert.match(await docs('record/skipping'), /`model\.\$dirty` is already empty/)
+})
+
+test('the page on events warns about a rollback', async () => {
+  assert.match(await docs('read/reacting'), /rolled back/)
+})
+
+test('the page on models names what is not recorded', async () => {
+  assert.ok((await docs('record/models')).includes('query().update('))
+})
