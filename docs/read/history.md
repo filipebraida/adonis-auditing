@@ -18,7 +18,7 @@ const approvals = await order.audits().where('event', 'approved')
 const views = await order.audits().where('event', 'viewed').limit(20)
 ```
 
-Order by `id`: rows of the same second have the same `createdAt`.
+Order by `id`: rows written close together can have the same `createdAt`.
 
 ## Of a user, or of a record that is gone
 

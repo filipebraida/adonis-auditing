@@ -54,18 +54,18 @@ write nothing. It can be `async`, and does not run for `auditCustom()`.
 
 ```ts
 export default class Order extends compose(BaseModel, Auditable) {
-  static auditIf = (order: Order, event: string) => event !== 'updated' || order.status !== 'draft'
+  static auditIf = (order: Order) => !order.isTest
 
   @column({ isPrimary: true })
   declare id: number
 
   @column()
-  declare status: string
+  declare isTest: boolean
 }
 ```
 
-It runs after the save, when `model.$dirty` is already empty. A rule that reads it cannot tell
-what changed: use the option below.
+It runs after the save, so it sees the new values, and `model.$dirty` is already empty. A rule
+that reads it cannot tell what changed: use the option below.
 
 ## By the fields that changed
 
@@ -78,7 +78,11 @@ import { defineConfig } from '@filipebraida/adonis-auditing'
 
 export default defineConfig({
   userResolver: () => import('#audit_resolvers/user_resolver'),
-  resolvers: {},
+  resolvers: {
+    ip_address: () => import('#audit_resolvers/ip_address_resolver'),
+    user_agent: () => import('#audit_resolvers/user_agent_resolver'),
+    url: () => import('#audit_resolvers/url_resolver'),
+  },
   skipIfOnlyChanged: ['lastSeenAt', 'views'],
 })
 ```

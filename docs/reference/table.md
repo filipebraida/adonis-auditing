@@ -25,6 +25,9 @@ yours to change.
 | `request_id`               | `requestId`              | text, nullable  | [The request](../context/tenant-and-request.md#the-request)                            |
 | `created_at`, `updated_at` | `createdAt`, `updatedAt` | timestamp       | When the row was written                                                               |
 
+On PostgreSQL, `auditableId` arrives as a string, because the driver reads a `bigint` that way.
+Compare it with `Number(audit.auditableId)`.
+
 ## Indexes
 
 | Columns                          | For                         |
@@ -35,5 +38,8 @@ yours to change.
 | `created_at`                     | A period, and `audit:prune` |
 | `tenant_id`                      | The rows of a tenant        |
 | `request_id`                     | The rows of a request       |
+
+On MySQL, change `text` to `string` in these columns before you run the migration: it does not
+index a `text` column without a length.
 
 There is none for `tags`. If you search by tag on PostgreSQL, add a GIN index.

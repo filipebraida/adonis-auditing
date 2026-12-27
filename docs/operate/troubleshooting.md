@@ -20,7 +20,7 @@ Or the log says `adonis-auditing: cannot read HttpContext (asyncLocalStorage dis
 
 ## An update writes no row
 
-- It was made [by a query](../record/models.md#what-leaves-no-row), not by a model.
+- It was made [by a query](../record/models.md#what-leaves-no-row), or with `saveQuietly()`.
 - `auditIf` reads `model.$dirty`, which is
   [empty at that point](../record/skipping.md#by-a-rule-of-the-model).
 - All it changed is in `auditExclude` or `skipIfOnlyChanged`, or is not in `auditInclude`.
@@ -40,7 +40,8 @@ The class was renamed and has no `auditableName`. Set it to
 
 The row is written after the record. A missing comment, the user resolver or a listener of
 `audit:created` can fail at that point. Save
-[in a transaction](../start/how-it-works.md#the-record-and-its-row) to undo both.
+[in a transaction](../start/how-it-works.md#the-record-and-its-row) to undo both, and load the
+record again before you retry.
 
 ## The row fails with an invalid `bigint`
 
