@@ -38,6 +38,9 @@ await db.transaction(async (client) => {
 })
 ```
 
+Before you try again, load the record again. The instance has the new values and takes them as
+saved, so another `save()` finds nothing to do.
+
 ## Outside a request
 
 A queue worker, a command or a seeder has no HTTP request. The row is written with no user,

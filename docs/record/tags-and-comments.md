@@ -82,3 +82,6 @@ await db.transaction(async (client) => {
   await customer.merge({ email: 'lena@new.example' }).save()
 })
 ```
+
+To try again with a comment, load the record again first. The instance takes its new values as
+saved, so another `save()` would do nothing, and say nothing.

@@ -35,6 +35,12 @@ ${columns.map((it) => `  @column() declare ${it}`).join('\n')}
 const APP: Record<string, string> = {
   'app/models/customer.ts': model('Customer', ['email: string', 'password: string']),
   'app/models/order.ts': model('Order', ['status: string', 'views: number']),
+  'database/schema.ts': `import { BaseModel, column } from '@adonisjs/lucid/orm'
+export class CustomerSchema extends BaseModel {
+  @column({ isPrimary: true }) declare id: number
+  @column() declare email: string
+}
+`,
   'app.d.ts': `declare module '#audit_resolvers/*' {
   const resolver: new () => { resolve(): Promise<any> }
   export default resolver
@@ -71,7 +77,8 @@ test('every example of the pages compiles', async () => {
   }
   assert.ok(count >= 35, `${count} examples`)
 
-  await mkdir(new URL('app/models/', OUT), { recursive: true })
+  for (const folder of ['app/models/', 'database/'])
+    await mkdir(new URL(folder, OUT), { recursive: true })
   for (const [name, text] of Object.entries(APP)) await writeFile(new URL(name, OUT), text)
   await writeFile(
     new URL('tsconfig.json', OUT),
@@ -87,7 +94,7 @@ test('every example of the pages compiles', async () => {
         skipLibCheck: true,
         types: ['node'],
         typeRoots: ['../../node_modules/@types'],
-        paths: { '#models/*': ['./app/models/*'] },
+        paths: { '#models/*': ['./app/models/*'], '#database/*': ['./database/*'] },
       },
       include: ['./**/*'],
     })

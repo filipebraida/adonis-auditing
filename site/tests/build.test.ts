@@ -161,3 +161,30 @@ test('the page on events warns about a rollback', async () => {
 test('the page on models names what is not recorded', async () => {
   assert.ok((await docs('record/models')).includes('query().update('))
 })
+
+test('the pages say what a reader would otherwise find out in production', async () => {
+  const wanted: [page: string, text: string][] = [
+    ['record/models', 'saveQuietly()'],
+    ['operate/troubleshooting', 'saveQuietly()'],
+    ['../skills/adonis-auditing/SKILL', 'saveQuietly()'],
+    ['read/reacting', 'Lucid discards an error thrown after the commit'],
+    ['read/reacting', 'node ace make:preload events'],
+    ['start/how-it-works', 'load the record again'],
+    ['record/tags-and-comments', 'load the record again'],
+    ['start/getting-started', 'middleware.auth()'],
+    ['start/getting-started', 'compose(CustomerSchema, Auditable)'],
+    ['start/getting-started', 'On MySQL'],
+    ['reference/table', 'On MySQL'],
+    ['reference/table', 'Number(audit.auditableId)'],
+  ]
+  const missing: string[] = []
+  for (const [name, text] of wanted)
+    if (!(await docs(name)).replace(/\s+/g, ' ').includes(text)) missing.push(`${name}: ${text}`)
+  assert.deepEqual(missing, [])
+})
+
+test('no example of the config throws away the resolvers of the install', async () => {
+  for (const name of await readdir(DOCS, { recursive: true }))
+    if (name.endsWith('.md'))
+      assert.doesNotMatch(await readFile(DOCS + name, 'utf8'), /resolvers: \{\},?\n/, name)
+})

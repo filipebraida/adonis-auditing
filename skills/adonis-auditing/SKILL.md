@@ -28,18 +28,26 @@ Then check one row: change a record through a route with the auth middleware, an
 
 ## Mistakes to avoid
 
-- **Changing rows by a query.** `Model.query().update()` and `.delete()`, `db` queries and
-  `attach()`, `detach()` or `sync()` write no audit row. Save models, or use `auditCustom()`.
+- **Changing rows by a query, or quietly.** `Model.query().update()` and `.delete()`, `db`
+  queries, `attach()`, `detach()`, `sync()`, `saveQuietly()` and the other quiet methods write no
+  audit row. Save models, or use `auditCustom()`.
 - **`model.$dirty` in `auditIf`.** It is already empty, so a rule on it skips or keeps every
   update. To ignore fields, use `skipIfOnlyChanged` in the config.
 - **A field that only a `beforeSave` or `beforeUpdate` hook of the model fills.** The update
   does not list it.
 - **Acting on `audit:created` at once.** It goes out before the transaction commits. If
-  `audit.$trx` is set, wait with `audit.$trx.after('commit', …)`.
+  `audit.$trx` is set, wait with `audit.$trx.after('commit', …)`, and catch errors
+  inside: Lucid discards them there.
 - **A listener or user resolver that throws.** The error reaches `save()`, with the record
   already written.
 - **`auditCommentRequired` without a transaction.** The error comes after the write, and the
   change stays. It also holds for `auditCustom()`.
+- **Saving the same instance again after a failed transaction.** It takes its values as saved and
+  does nothing. Load the record again.
+- **Replacing `CustomerSchema` with `BaseModel`.** If the model extends a generated schema, use
+  `compose(CustomerSchema, Auditable)`.
+- **`resolvers: {}` when you edit the config.** It drops the IP, user agent and URL.
+- **MySQL.** Change the indexed `text` columns of the migration to `string` before you run it.
 - **A UUID as primary key.** The key must be a number in a property named `id`.
 - **Names of columns in the options.** Use those of the model: `apiKey`, not `api_key`.
 - **`auditExclude` or `auditInclude` for an `auditCustom()` payload.** They do not apply. Masks

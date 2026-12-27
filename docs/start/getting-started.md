@@ -25,6 +25,9 @@ The first command registers the provider and the `audit:prune` command, and crea
 
 It also adds the `#audit_resolvers/*` import to `package.json`.
 
+On MySQL, before you run the migration, change `text` to `string` in the columns that have an
+index: MySQL does not index a `text` column without a length.
+
 ## Let it see the request
 
 The package finds the user by the current HTTP request, which AdonisJS shares only when you
@@ -67,6 +70,19 @@ export default class Customer extends compose(BaseModel, Auditable) {
 }
 ```
 
+If your model extends a class that Lucid generated, keep it:
+
+```ts
+// app/models/customer.ts
+import { compose } from '@adonisjs/core/helpers'
+import { Auditable } from '@filipebraida/adonis-auditing'
+import { CustomerSchema } from '#database/schema'
+
+export default class Customer extends compose(CustomerSchema, Auditable) {
+  static auditMask = ['password']
+}
+```
+
 `auditMask` keeps a value out of the table: the row says that the password changed, and
 shows `******` in its place.
 
@@ -90,6 +106,9 @@ export default class CustomersController {
   }
 }
 ```
+
+The user comes from `ctx.auth`, so the route needs the auth middleware, with
+`.use(middleware.auth())`. Without it the row has no user, and no warning says so.
 
 Creating, updating and deleting a model each write a row in `audits`. An update keeps only
 the fields that changed.

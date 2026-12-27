@@ -54,9 +54,11 @@ The key has to be a number, in a property named `id`. The column that holds it i
 - **A query without a model:** `Order.query().update({ status: 'paid' })`,
   `Order.query().delete()` and the queries of `db`. Lucid runs no hooks for them. Load the
   models and save each one, or record [an event of your own](./custom-events.md).
+- **The quiet methods of Lucid:** `saveQuietly()`, `createQuietly()`, `createManyQuietly()` and
+  `deleteQuietly()` run no hooks.
 - **Pivot tables:** `attach()`, `detach()` and `sync()` write to a table that has no model.
 - **A field that a hook of the model fills:** the changed fields are noted before the model's
   own `beforeSave` and `beforeUpdate` run. If only such a hook touches a field, the update
   does not list it. `updatedAt` is left out of updates for the same reason.
 
-`create()`, `createMany()` and the other methods that save models do write rows.
+`save()`, `create()`, `createMany()` and `delete()` do write rows.
