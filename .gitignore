@@ -7,3 +7,13 @@ coverage
 build
 dist
 package-lock.json
+!site/package-lock.json
+
+# Internal notes (kept locally, not published)
+.plano
+
+# The documentation site
+site/.vitepress/dist
+site/.vitepress/cache
+site/.examples
+site/demo/record.json
