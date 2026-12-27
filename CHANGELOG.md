@@ -3,6 +3,28 @@
 All notable changes to this project are documented here.
 This project adheres to [Semantic Versioning](https://semver.org).
 
+## 2.1.0 — 2026-12-27
+
+Documentation that a person and a coding agent can read. The code of the package did not
+change.
+
+### Added
+
+- **Documentation:** the package has a site,
+  <https://filipe.braida.com.br/adonis-auditing/>, and ships the same pages in `docs/`, with
+  this changelog.
+- **For coding agents:** the package ships a skill, `skills/adonis-auditing/SKILL.md`, with
+  the order of a setup, the mistakes to avoid and the page for each task.
+
+### Fixed in the documentation
+
+- **`auditIf`:** the example of the README read `model.$dirty`, which is empty at that point,
+  so **a model that copied it recorded no update**. Use `skipIfOnlyChanged` for that case.
+- **The user of a row:** the setup now turns on `useAsyncLocalStorage`, which AdonisJS has off.
+  Without it no row has a user.
+- **`config/app.ts`:** the examples now export `http`, as AdonisJS expects.
+- **The `audits` table:** the columns and indexes are those that the migration creates.
+
 ## 2.0.0 — 2026-05-19
 
 A rewrite for AdonisJS 7, published as `@filipebraida/adonis-auditing`. It continues
