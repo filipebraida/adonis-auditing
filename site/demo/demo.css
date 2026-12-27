@@ -1,0 +1,72 @@
+.demo {
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  background: var(--vp-c-bg-elv);
+  color: var(--docs-heading);
+}
+
+.demo-bar {
+  border-bottom: 1px solid var(--vp-c-divider);
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.demo-row {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.demo-row + .demo-row {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.demo-row.demo-room {
+  visibility: hidden;
+}
+
+.demo-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.demo-event {
+  border-radius: 6px;
+  padding: 1px 8px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.demo-ip,
+.demo-row dt,
+.demo-row dd {
+  color: var(--vp-c-text-2);
+}
+
+.demo-row dl > div {
+  display: flex;
+  gap: 12px;
+}
+
+.demo-row dt {
+  flex: none;
+  width: 72px;
+}
+
+.demo-row dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.demo-row .demo-new {
+  color: var(--docs-heading);
+}

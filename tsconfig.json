@@ -4,5 +4,5 @@
     "rootDir": "./",
     "outDir": "./build"
   },
-  "exclude": ["tsdown.config.ts", "build", "node_modules"]
+  "exclude": ["tsdown.config.ts", "build", "node_modules", "site"]
 }
