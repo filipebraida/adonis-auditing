@@ -1,6 +1,6 @@
 {
   "name": "@filipebraida/adonis-auditing",
-  "description": "Audit your Lucid models with ease (AdonisJS v7).",
+  "description": "Audit log for AdonisJS and Lucid: who changed what and when, with field diffs, masked secrets, custom events, tenants and pruning",
   "version": "2.1.0",
   "engines": {
     "node": ">=24.0.0"
@@ -61,10 +61,13 @@
   },
   "keywords": [
     "audit",
+    "audit-log",
+    "audit-trail",
     "auditing",
     "lucid",
     "adonis",
     "adonisjs",
+    "adonis-lucid",
     "history",
     "log",
     "tracking"
