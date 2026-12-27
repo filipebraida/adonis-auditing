@@ -17,11 +17,15 @@ relative to this file. From the root of the app, the pages are in
 
 Follow [Getting started](../../docs/start/getting-started.md) in its order:
 
-1. `node ace add @filipebraida/adonis-auditing`, then `node ace migration:run`.
-2. `useAsyncLocalStorage: true` in `defineConfig` of `config/app.ts`. AdonisJS has it off, and
+1. `node ace add @filipebraida/adonis-auditing`.
+2. Read what it created: `config/auditing.ts`, `app/audit_resolvers/` and the migration. On
+   MySQL, change the indexed `text` columns of the migration to `string`.
+3. Check which database the app points to, and apply the migration the way the project does. Do
+   not run it on a deployed environment or on real data unless the person asked.
+4. `useAsyncLocalStorage: true` in `defineConfig` of `config/app.ts`. AdonisJS has it off, and
    without it no row has a user.
-3. `compose(BaseModel, Auditable)` on each model to record, with `auditMask` for its secrets.
-4. Nothing in the code that saves.
+5. `compose(BaseModel, Auditable)` on each model to record, with `auditMask` for its secrets.
+6. Nothing in the code that saves.
 
 Then check one row: change a record through a route with the auth middleware, and see that
 `userId` is there and that no secret is.
@@ -47,7 +51,6 @@ Then check one row: change a record through a route with the auth middleware, an
 - **Replacing `CustomerSchema` with `BaseModel`.** If the model extends a generated schema, use
   `compose(CustomerSchema, Auditable)`.
 - **`resolvers: {}` when you edit the config.** It drops the IP, user agent and URL.
-- **MySQL.** Change the indexed `text` columns of the migration to `string` before you run it.
 - **A UUID as primary key.** The key must be a number in a property named `id`.
 - **Names of columns in the options.** Use those of the model: `apiKey`, not `api_key`.
 - **`auditExclude` or `auditInclude` for an `auditCustom()` payload.** They do not apply. Masks

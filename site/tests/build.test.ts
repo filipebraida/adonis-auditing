@@ -188,3 +188,12 @@ test('no example of the config throws away the resolvers of the install', async 
     if (name.endsWith('.md'))
       assert.doesNotMatch(await readFile(DOCS + name, 'utf8'), /resolvers: \{\},?\n/, name)
 })
+
+test('the migration is read before it is run', async () => {
+  for (const name of ['../README', '../skills/adonis-auditing/SKILL', 'start/getting-started']) {
+    const text = await docs(name)
+    assert.doesNotMatch(text, /node ace add [^\n]*(\n|, then `)node ace migration:run/, name)
+    const [mysql, run] = [text.indexOf('MySQL'), text.indexOf('node ace migration:run')]
+    if (run >= 0) assert.ok(mysql >= 0 && mysql < run, `${name}: MySQL comes after the command`)
+  }
+})
