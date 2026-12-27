@@ -12,10 +12,9 @@ before. You need an app with AdonisJS 7, Lucid 22 and Node 24.
 
 ```sh
 node ace add @filipebraida/adonis-auditing
-node ace migration:run
 ```
 
-The first command registers the provider and the `audit:prune` command, and creates:
+It registers the provider and the `audit:prune` command, and creates:
 
 | File                   | What it is                                                         |
 | ---------------------- | ------------------------------------------------------------------ |
@@ -25,8 +24,16 @@ The first command registers the provider and the `audit:prune` command, and crea
 
 It also adds the `#audit_resolvers/*` import to `package.json`.
 
-On MySQL, before you run the migration, change `text` to `string` in the columns that have an
-index: MySQL does not index a `text` column without a length.
+## Create the table
+
+Read the migration first. On MySQL, change `text` to `string` in the columns that have an index:
+MySQL does not index a `text` column without a length. Then, in development:
+
+```sh
+node ace migration:run
+```
+
+In other environments, apply it the way your project applies its migrations.
 
 ## Let it see the request
 

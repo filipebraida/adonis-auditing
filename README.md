@@ -37,11 +37,11 @@ command that deletes old ones.
 
 ```sh
 node ace add @filipebraida/adonis-auditing
-node ace migration:run
 ```
 
 Then follow [Getting started](https://filipe.braida.com.br/adonis-auditing/start/getting-started):
-**one option of AdonisJS has to be on for the rows to have a user.**
+read the migration before you run it, and **turn on one option of AdonisJS, or the rows have
+no user.**
 
 ## With a coding agent
 
